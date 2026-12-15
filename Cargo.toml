@@ -7,6 +7,7 @@ documentation = "https://github.com/stepchowfun/tagref"
 readme = "README.md"
 repository = "https://github.com/stepchowfun/tagref"
 license = "MIT"
+keywords = ["cross-references", "lint", "static-analysis", "pre-commit", "code-quality"]
 
 [dependencies]
 clap = { version = "4.6.10", features = ["derive", "wrap_help"] }
