@@ -1,0 +1,89 @@
+.TH TAGREF 1 "December 21, 2026" "Tagref"
+.SH NAME
+tagref \- check cross-references in source files
+.SH SYNOPSIS
+.B tagref
+.RI [ OPTIONS ]
+.RI [ COMMAND ]
+.SH DESCRIPTION
+.B tagref
+scans a project for tags, groups, and references.
+Tags must have unique labels, groups must have at least two members, and
+tags and groups cannot share labels.
+References must name an existing tag or group.
+File and directory references must point to existing paths of the
+corresponding type.
+.PP
+The default directives are
+.BR [\&tag:LABEL] ,
+.BR [\&group:LABEL] ,
+.BR [\&ref:LABEL] ,
+.BR [\&file:PATH] ,
+and
+.BR [\&dir:PATH] .
+File and directory references are relative to the project root by default.
+Paths beginning with a
+.B .
+or
+.B ..
+component are relative to the file that contains the reference.
+.SH COMMANDS
+.TP
+.B check
+Validate all tags, groups, and references.
+This is the default command.
+.TP
+.B list-tags
+List all tags.
+.TP
+.B list-groups
+List all group members.
+.TP
+.B list-refs
+List all references to tags and groups.
+.TP
+.B list-files
+List all file references.
+.TP
+.B list-dirs
+List all directory references.
+.TP
+.B list-unused
+List tags that lack references.
+Pass
+.B \-\-fail\-if\-any
+after this command to return an error status if any tags are unreferenced.
+.TP
+.BI help " COMMAND"
+Show help for the given command, or show general help if no command is
+specified.
+.SH OPTIONS
+.TP
+.BR \-c ", " \-\-config " " \fICONFIG\fR
+Read the configuration from
+.I CONFIG
+and scan the directory containing it.
+.TP
+.BR \-h ", " \-\-help
+Print help and exit.
+.TP
+.BR \-v ", " \-\-version
+Print the version and exit.
+.SH FILES
+.TP
+.I tagref.yml
+Optional YAML configuration file.
+Tagref uses the nearest such file in the working directory or any of its
+parents and scans the directory containing that file.
+Without a configuration file, Tagref scans the working directory.
+The file can set directive sigils and add ignore rules.
+.SH EXAMPLES
+Check the project for invalid cross-references.
+.PP
+.B tagref check
+.PP
+Report unreferenced tags and fail if any exist.
+.PP
+.B tagref list\-unused \-\-fail\-if\-any
+.SH SEE ALSO
+https://github.com/stepchowfun/tagref
