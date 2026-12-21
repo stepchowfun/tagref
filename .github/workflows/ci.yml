@@ -262,7 +262,8 @@ jobs:
           'artifacts/tagref-x86_64-apple-darwin' \
           'artifacts/tagref-aarch64-apple-darwin' \
           'artifacts/tagref-x86_64-pc-windows-msvc.exe' \
-          'artifacts/tagref-aarch64-pc-windows-msvc.exe'
+          'artifacts/tagref-aarch64-pc-windows-msvc.exe' \
+          'man/tagref.1'
         echo "Created release v$VERSION."
     - uses: stepchowfun/toast/.github/actions/toast@main
       with:
